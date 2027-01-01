@@ -108,7 +108,7 @@ function OverlayElement({ el, x, y, placeholder }: { el: Item | Subcomponent; x:
             return (
                 <g>
                     <rect x={x} y={y} width={w} height={h} fill="rgba(59,130,246,0.06)" stroke="rgb(59,130,246)" strokeWidth={1} strokeDasharray="4 3" />
-                    <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontFamily="Helvetica, Arial, sans-serif" fill="rgb(59,130,246)">
+                    <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontFamily="Arial Narrow, Roboto Condensed, Helvetica, Arial, sans-serif" fill="rgb(59,130,246)">
                         Choose image
                     </text>
                 </g>
@@ -136,6 +136,8 @@ function OverlayElement({ el, x, y, placeholder }: { el: Item | Subcomponent; x:
                 fontFamily="Helvetica, Arial, sans-serif"
                 fill={toCssColor(el.color)}
                 opacity={text ? 1 : 0.4}
+                textLength={el.width && el.width > 0 && text ? el.width : undefined}
+                lengthAdjust={el.width && el.width > 0 && text ? "spacingAndGlyphs" : undefined}
                 style={{ whiteSpace: 'pre', fontWeight: el.fontStyle === 'narrow-bold' ? 700 : 400, letterSpacing: el.fontStyle === 'narrow-bold' ? '-0.45px' : undefined }}
             >
                 {text || placeholder}
