@@ -25,6 +25,8 @@ export type StampPerson = {
 export type StampFormConfig = {
     stampImage: ImageData;
     approver: { label: string; data: ImageData };
+    initialOptions?: { id: string; label: string; data: ImageData }[];
+    defaultInitialId?: string;
     people: StampPerson[];
     defaultPersonId: string;
     personLabel: string;
@@ -44,6 +46,7 @@ export default function StampFormBase({ id, dispatch, stampImage, approver, peop
     const [date, setDate] = useState<Date | undefined>(undefined);
     const [time, setTime] = useState<string>("");
     const [personId, setPersonId] = useState<string>(defaultPersonId);
+    const [initialId, setInitialId] = useState<string>(defaultInitialId ?? "fixed");
     const [dateOpen, setDateOpen] = useState(false);
     const [preview, setPreview] = useState<ImageData | null>(null);
 
@@ -61,6 +64,13 @@ export default function StampFormBase({ id, dispatch, stampImage, approver, peop
         if (!e.target.value) return;
         setTime(e.target.value);
         update("3", timeString(e.target.value));
+    };
+
+    const handleInitialChange = (nextId: string) => {
+        const initial = initialOptions?.find((option) => option.id === nextId);
+        if (!initial) return;
+        setInitialId(nextId);
+        update("4", initial.data);
     };
 
     const handlePersonChange = (nextId: string) => {
@@ -83,7 +93,15 @@ export default function StampFormBase({ id, dispatch, stampImage, approver, peop
     // Default values: ngayon, approver initial, at default na tao
     useEffect(() => {
         setNow();
-        update("4", approver.data);
+        if (initialOptions?.length) {
+            const selectedInitial = initialOptions.find((option) => option.id === (defaultInitialId ?? initialOptions[0].id));
+            if (selectedInitial) {
+                setInitialId(selectedInitial.id);
+                update("4", selectedInitial.data);
+            }
+        } else {
+            update("4", approver.data);
+        }
         handlePersonChange(defaultPersonId);
     }, [id]);
 
@@ -91,7 +109,7 @@ export default function StampFormBase({ id, dispatch, stampImage, approver, peop
 
     const thumbnails: { label: string; image?: ImageData }[] = [
         { label: "Stamp", image: stampImage },
-        { label: "Initial", image: approver.data },
+        { label: "Initial", image: initialOptions?.find((option) => option.id === initialId)?.data ?? approver.data },
         { label: "Signature", image: person?.data },
     ];
 
@@ -131,11 +149,22 @@ export default function StampFormBase({ id, dispatch, stampImage, approver, peop
                 </div>
                 <div className="flex flex-col gap-2">
                     <Label className="flex items-center gap-1">
-                        <IconUserCheck size={14} /> Approver initial
+                        <IconUserCheck size={14} /> Side initial
                     </Label>
-                    <div className="flex h-9 items-center truncate rounded-md border bg-muted/50 px-3 text-sm text-muted-foreground" title="Fixed approver">
-                        {approver.label}
-                    </div>
+                    {initialOptions?.length ? (
+                        <Select value={initialId} onValueChange={handleInitialChange}>
+                            <SelectTrigger><SelectValue placeholder="Select initial" /></SelectTrigger>
+                            <SelectContent>
+                                {initialOptions.map((option) => (
+                                    <SelectItem key={option.id} value={option.id}>{option.label}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    ) : (
+                        <div className="flex h-9 items-center truncate rounded-md border bg-muted/50 px-3 text-sm text-muted-foreground" title="Fixed initial">
+                            {approver.label}
+                        </div>
+                    )}
                 </div>
             </div>
 
