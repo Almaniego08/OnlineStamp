@@ -6,6 +6,7 @@ import ThemeSwitch from '@/components/theme-switch'
 import { toast } from '@/components/ui/use-toast'
 import { Received } from './components/received'
 import { Released } from './components/released';
+import { InitialOnly } from './components/initial-only';
 import { Text } from './components/text'
 import { Date } from './components/date'
 import { Time } from './components/time'
@@ -158,6 +159,7 @@ export default function Tasks() {
               <div className='grid grid-cols-2 gap-2'>
                 <Received {...addProps} />
                 <Released {...addProps} />
+                <InitialOnly {...addProps} />
                 <Text {...addProps} />
                 <Date {...addProps} />
                 <Time {...addProps} />
