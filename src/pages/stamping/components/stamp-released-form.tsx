@@ -9,10 +9,10 @@ import {
 
 const CONFIG: StampFormConfig = {
     stampImage: released_stamp,
-    approver: { label: "Maricel L. Caballero", data: initialMLC },
+    approver: { label: "MARICEL L. CABALLERO", data: initialMLC },
     people: [
-        { id: "jacqueline", label: "Jacqueline E. Ferrer", fullName: "Jacqueline E. Ferrer", data: signatureJEF },
-        { id: "maricel", label: "Maricel L. Caballero", fullName: "Maricel L. Caballero", data: signatureMLC },
+        { id: "jacqueline", label: "JACQUELINE E. FERRER", fullName: "JACQUELINE E. FERRER", data: signatureJEF },
+        { id: "maricel", label: "MARICEL L. CABALLERO", fullName: "MARICEL L. CABALLERO", data: signatureMLC },
     ],
     defaultPersonId: "jacqueline",
     personLabel: "Released by",
