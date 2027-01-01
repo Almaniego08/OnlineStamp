@@ -10,15 +10,15 @@ import {
 
 const CONFIG: StampFormConfig = {
     stampImage: received_stamp,
-    approver: { label: "Maricel L. Caballero", data: initialMLC },
+    approver: { label: "MARICEL L. CABALLERO", data: initialMLC },
     initialOptions: [
-        { id: "jacqueline", label: "Jacqueline E. Ferrer", data: initialJEF },
-        { id: "maricel", label: "Maricel L. Caballero", data: initialMLC },
+        { id: "jacqueline", label: "JACQUELINE E. FERRER", data: initialJEF },
+        { id: "maricel", label: "MARICEL L. CABALLERO", data: initialMLC },
     ],
     defaultInitialId: "maricel",
     people: [
-        { id: "alexander", label: "Alexander Luis M. Santos", fullName: "Alexander Luis M. Santos", data: signatureAMS },
-        { id: "jacqueline", label: "Jacqueline E. Ferrer", fullName: "Jacqueline E. Ferrer", data: signatureJEF },
+        { id: "alexander", label: "ALEXANDER LUIS M. SANTOS", fullName: "ALEXANDER LUIS M. SANTOS", data: signatureAMS },
+        { id: "jacqueline", label: "JACQUELINE E. FERRER", fullName: "JACQUELINE E. FERRER", data: signatureJEF },
     ],
     defaultPersonId: "alexander",
     personLabel: "Receiver",
