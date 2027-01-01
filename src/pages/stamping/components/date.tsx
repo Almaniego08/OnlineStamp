@@ -33,6 +33,7 @@ export function Date({ addItem, state, disabled }: IAppProps) {
             color: rgb(0.345, 0.137, 0.655),
             type: 'text',
             size: 12,
+            fontStyle: 'narrow-bold',
             content: '',
         }
         addItem(text)
