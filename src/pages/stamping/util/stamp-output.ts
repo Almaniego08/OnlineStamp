@@ -93,11 +93,17 @@ const pageDraw = async (pdfDoc: any, item: any, page: any, pdfHeight: number, ro
         // Text components use font baseline origins. To visually map text objects precisely 
         // to match their visual placement in image_1dcbb8.png, we approximate font cap height (0.7 * size)
         const fontSize = item.size || 12;
+        // Fit bounded text (such as the printed name) inside its assigned stamp line.
+        const maxWidth = typeof item.width === 'number' && item.width > 0 ? item.width : undefined;
+        const naturalWidth = narrowBoldFont.widthOfTextAtSize(item.content, fontSize);
+        const fittedFontSize = maxWidth && naturalWidth > maxWidth
+            ? fontSize * (maxWidth / naturalWidth)
+            : fontSize;
 
         page.drawText(item.content, {
             x: x,
             y: pdfHeight - y,
-            size: fontSize,
+            size: fittedFontSize,
             font: item.fontStyle === 'narrow-bold' ? narrowBoldFont : undefined,
             characterSpacing: item.fontStyle === 'narrow-bold' ? -0.35 : 0,
             color: item.color || rgb(0, 0, 0),
