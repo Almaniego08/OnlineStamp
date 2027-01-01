@@ -58,6 +58,7 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
             size: 8,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
