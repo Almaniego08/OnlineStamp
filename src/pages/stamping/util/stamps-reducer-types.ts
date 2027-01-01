@@ -14,6 +14,7 @@ export interface Subcomponent {
     color?: RGB;
     type?: string;
     size?: number;
+    fontStyle?: 'narrow-bold';
     content: string | HTMLImageElement | { title: string; src: string | File };
 }
 
