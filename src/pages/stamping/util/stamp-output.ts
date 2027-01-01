@@ -1,4 +1,4 @@
-import { PDFDocument, rgb, degrees } from 'pdf-lib';
+import { PDFDocument, rgb, degrees, StandardFonts } from 'pdf-lib';
 import { State } from './stamps-reducer-types';
 
 export const addStamp = async (pdfFile: File | null, currentPage: number, rotation: number, components: State, downloadFileName: string) => {
@@ -7,6 +7,7 @@ export const addStamp = async (pdfFile: File | null, currentPage: number, rotati
     const pdfBytes = await pdfFile.arrayBuffer();
     const pdfDoc = await PDFDocument.load(pdfBytes);
     const pages = pdfDoc.getPages();
+    const narrowBoldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
     const { items } = components;
 
     for (const item of items) {
@@ -18,7 +19,7 @@ export const addStamp = async (pdfFile: File | null, currentPage: number, rotati
         const pdfHeight = page.getHeight();
 
         // Draw the main parent container element
-        await pageDraw(pdfDoc, item, page, pdfHeight, rotation, item.x, item.y);
+        await pageDraw(pdfDoc, item, page, pdfHeight, rotation, item.x, item.y, narrowBoldFont);
 
         if (item.subcomponents) {
             for (const subcomp of item.subcomponents) {
@@ -31,7 +32,7 @@ export const addStamp = async (pdfFile: File | null, currentPage: number, rotati
                 const absoluteX = item.x + (subcomp.x || 0);
                 const absoluteY = item.y + (subcomp.y || 0);
 
-                await pageDraw(pdfDoc, subcomp, page, pdfHeight, rotation, absoluteX, absoluteY);
+                await pageDraw(pdfDoc, subcomp, page, pdfHeight, rotation, absoluteX, absoluteY, narrowBoldFont);
             }
         }
     }
@@ -50,7 +51,7 @@ export const addStamp = async (pdfFile: File | null, currentPage: number, rotati
     URL.revokeObjectURL(url);
 };
 
-const pageDraw = async (pdfDoc: any, item: any, page: any, pdfHeight: number, rotation: number, x: number, y: number) => {
+const pageDraw = async (pdfDoc: any, item: any, page: any, pdfHeight: number, rotation: number, x: number, y: number, narrowBoldFont: any) => {
     if (item.type === 'image' && item.content && typeof item.content === 'object' && 'src' in item.content) {
         try {
             let imageBytes;
@@ -97,6 +98,8 @@ const pageDraw = async (pdfDoc: any, item: any, page: any, pdfHeight: number, ro
             x: x,
             y: pdfHeight - y,
             size: fontSize,
+            font: item.fontStyle === 'narrow-bold' ? narrowBoldFont : undefined,
+            characterSpacing: item.fontStyle === 'narrow-bold' ? -0.35 : 0,
             color: item.color || rgb(0, 0, 0),
             rotate: degrees(rotation),
         });
