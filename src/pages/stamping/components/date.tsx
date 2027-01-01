@@ -22,7 +22,7 @@ export function Date({ addItem, state, disabled }: IAppProps) {
     const handleAddItems = () => {
         const id = String(Number(getMaxId()) + 1);
 
-        const text = {
+        const text: Item = {
             id: id,
             component: 'AddDateForm',
             height: 0,
