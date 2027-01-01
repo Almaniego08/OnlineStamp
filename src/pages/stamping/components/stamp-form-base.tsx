@@ -41,7 +41,7 @@ type Props = StampFormConfig & {
  * Subcomponent IDs sa loob ng stamp:
  * 1 = Tracking No.  2 = Date  3 = Time  4 = Approver initial  5 = Signature  6 = Pangalan
  */
-export default function StampFormBase({ id, dispatch, stampImage, approver, people, defaultPersonId, personLabel }: Props) {
+export default function StampFormBase({ id, dispatch, stampImage, approver, initialOptions, defaultInitialId, people, defaultPersonId, personLabel }: Props) {
     const [trackingNo, setTrackingNo] = useState<string>("");
     const [date, setDate] = useState<Date | undefined>(undefined);
     const [time, setTime] = useState<string>("");
