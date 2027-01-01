@@ -134,6 +134,7 @@ export function Released({ addItem, state, disabled }: IAppProps) {
             width: 0,
             x: 65,
             y: 55,
+            width: 80,
             isShown: true,
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
