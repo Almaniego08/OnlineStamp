@@ -3,7 +3,7 @@ import AddTileButton from './add-tile-button';
 import { State, Item } from '../util/stamps-reducer-types';
 import {
     received_stamp,
-    initialJEF,
+    initialMLC,
 } from '../data/images';
 import { rgb } from 'pdf-lib';
 
@@ -110,7 +110,7 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             y: 45,
             isShown: true,
             type: 'image',
-            content: initialJEF,
+            content: initialMLC,
         };
 
         /*
