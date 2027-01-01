@@ -66,6 +66,7 @@ export function Released({ addItem, state, disabled }: IAppProps) {
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
             size: 7,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
@@ -80,6 +81,7 @@ export function Released({ addItem, state, disabled }: IAppProps) {
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
             size: 9,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
@@ -135,6 +137,7 @@ export function Released({ addItem, state, disabled }: IAppProps) {
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
             size: 7,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
