@@ -34,6 +34,7 @@ export function Time({ addItem, state, disabled }: IAppProps) {
             color: rgb(0, 0, 0),
             type: 'text',
             size: 13,
+            fontStyle: 'narrow-bold',
             content: '',
         }
         addItem(text)
