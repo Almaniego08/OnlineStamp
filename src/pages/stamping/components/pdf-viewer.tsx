@@ -136,7 +136,7 @@ function OverlayElement({ el, x, y, placeholder }: { el: Item | Subcomponent; x:
                 fontFamily="Helvetica, Arial, sans-serif"
                 fill={toCssColor(el.color)}
                 opacity={text ? 1 : 0.4}
-                style={{ whiteSpace: 'pre' }}
+                style={{ whiteSpace: 'pre', fontWeight: el.fontStyle === 'narrow-bold' ? 700 : 400, letterSpacing: el.fontStyle === 'narrow-bold' ? '-0.45px' : undefined }}
             >
                 {text || placeholder}
             </text>
