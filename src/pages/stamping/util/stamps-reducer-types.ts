@@ -30,6 +30,7 @@ export interface Item {
     color?: RGB;
     type?: string;
     size?: number;
+    fontStyle?: 'narrow-bold';
     content: string | HTMLImageElement | { title: string; src: string | File };
     subcomponents?: Subcomponent[];
     page?: number; // 1-based page ng PDF kung saan nakalagay
