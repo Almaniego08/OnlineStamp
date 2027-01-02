@@ -121,6 +121,7 @@ function OverlayElement({ el, x, y, placeholder }: { el: Item | Subcomponent; x:
                 y={y}
                 width={el.width || 0}
                 height={el.height || 0}
+                opacity={el.opacity ?? 1}
             />
         );
     }
@@ -138,7 +139,7 @@ function OverlayElement({ el, x, y, placeholder }: { el: Item | Subcomponent; x:
                 opacity={text ? 1 : 0.4}
                 textLength={el.width && el.width > 0 && text ? el.width : undefined}
                 lengthAdjust={el.width && el.width > 0 && text ? "spacingAndGlyphs" : undefined}
-                style={{ whiteSpace: 'pre', fontWeight: el.fontStyle === 'narrow-bold' ? 700 : 400, letterSpacing: el.fontStyle === 'narrow-bold' ? '-0.45px' : undefined }}
+                style={{ whiteSpace: 'pre', fontWeight: 400, letterSpacing: el.fontStyle === 'narrow-bold' ? '-0.65px' : undefined }}
             >
                 {text || placeholder}
             </text>
