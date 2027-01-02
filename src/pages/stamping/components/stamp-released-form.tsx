@@ -3,24 +3,18 @@ import type { ItemFormProps } from "./dynamic-component-renderer";
 import {
     released_stamp,
     initialMLC,
-    signatureSSG,
-    signatureAMS,
+    signatureJEF,
+    signatureMLC,
 } from "../data/images";
 
-/*
- * RELEASED STAMP
- *
- * Approver: Maricel L. Caballero (fixed)
- * Released by: Silva Ganados (default) o Alexander Luis M. Santos
- */
 const CONFIG: StampFormConfig = {
     stampImage: released_stamp,
-    approver: { label: "Maricel L. Caballero", data: initialMLC },
+    approver: { label: "MARICEL L. CABALLERO", data: initialMLC },
     people: [
-        { id: "silva", label: "Silva Ganados", fullName: "Silva Ganados", data: signatureSSG },
-        { id: "alexander", label: "Alexander Luis M. Santos", fullName: "Alexander Luis M. Santos", data: signatureAMS },
+        { id: "jacqueline", label: "JACQUELINE E. FERRER", fullName: "JACQUELINE E. FERRER", data: signatureJEF },
+        { id: "maricel", label: "MARICEL L. CABALLERO", fullName: "MARICEL L. CABALLERO", data: signatureMLC },
     ],
-    defaultPersonId: "silva",
+    defaultPersonId: "jacqueline",
     personLabel: "Released by",
 };
 

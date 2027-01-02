@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-react';
 import StampReceivedForm from './stamp-received-form';
 import StampReleasedForm from './stamp-released-form';
+import InitialOnlyForm from './initial-only-form';
 import AddTextForm from './add-text-form';
 import AddDateForm from './add-date-form';
 import AddTimeForm from './add-time-form';
@@ -34,6 +35,7 @@ type Props = {
 const componentMap: Record<string, { Form: React.ComponentType<ItemFormProps>; title: string; icon: JSX.Element }> = {
   StampReceivedForm: { Form: StampReceivedForm, title: 'RECEIVED stamp', icon: <IconRubberStamp size={18} /> },
   StampReleasedForm: { Form: StampReleasedForm, title: 'RELEASED stamp', icon: <IconRubberStamp size={18} /> },
+  InitialOnlyForm: { Form: InitialOnlyForm, title: 'Initial only', icon: <IconRubberStamp size={18} /> },
   AddTextForm: { Form: AddTextForm, title: 'Text', icon: <IconLetterCase size={18} /> },
   AddDateForm: { Form: AddDateForm, title: 'Date', icon: <IconCalendarMonth size={18} /> },
   AddTimeForm: { Form: AddTimeForm, title: 'Time', icon: <IconClockHour1 size={18} /> },

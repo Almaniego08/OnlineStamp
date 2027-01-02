@@ -23,7 +23,7 @@ export function Time({ addItem, state, disabled }: IAppProps) {
     const handleAddItems = () => {
         const id = String(Number(getMaxId()) + 1);
 
-        const text = {
+        const text: Item = {
             id: id,
             component: 'AddTimeForm',
             height: 0,
@@ -34,6 +34,7 @@ export function Time({ addItem, state, disabled }: IAppProps) {
             color: rgb(0, 0, 0),
             type: 'text',
             size: 13,
+            fontStyle: 'narrow-bold',
             content: '',
         }
         addItem(text)

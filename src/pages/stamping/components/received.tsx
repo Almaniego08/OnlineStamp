@@ -3,7 +3,7 @@ import AddTileButton from './add-tile-button';
 import { State, Item } from '../util/stamps-reducer-types';
 import {
     received_stamp,
-    initialJEF,
+    initialMLC,
 } from '../data/images';
 import { rgb } from 'pdf-lib';
 
@@ -52,12 +52,13 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             component: 'StampReceivedForm',
             height: 0,
             width: 0,
-            x: 78,
-            y: 84,
+            x: 101.4,
+            y: 109.2,
             isShown: true,
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
-            size: 8,
+            size: 10.4,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
@@ -69,12 +70,13 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             component: 'StampReceivedForm',
             height: 0,
             width: 0,
-            x: 65,
-            y: 65,
+            x: 84.5,
+            y: 84.5,
             isShown: true,
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
-            size: 8,
+            size: 10.4,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
@@ -86,12 +88,13 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             component: 'StampReceivedForm',
             height: 0,
             width: 0,
-            x: 65,
-            y: 74,
+            x: 84.5,
+            y: 96.2,
             isShown: true,
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
-            size: 9,
+            size: 11.7,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
@@ -104,13 +107,13 @@ export function Received({ addItem, state, disabled }: IAppProps) {
         const approverInitial: Item = {
             id: '4',
             component: 'StampReceivedForm',
-            height: 30,
-            width: 25,
-            x: 155,
-            y: 45,
+            height: 39,
+            width: 32.5,
+            x: 201.5,
+            y: 58.5,
             isShown: true,
             type: 'image',
-            content: initialJEF,
+            content: initialMLC,
         };
 
         /*
@@ -125,10 +128,10 @@ export function Received({ addItem, state, disabled }: IAppProps) {
         const receiverSignature: Item = {
             id: '5',
             component: 'StampReceivedForm',
-            height: 38,
-            width: 50,
-            x: 65,
-            y: 35,
+            height: 49.4,
+            width: 65,
+            x: 84.5,
+            y: 45.5,
             isShown: true,
             type: 'image',
             content: '',
@@ -147,13 +150,14 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             id: '6',
             component: 'StampReceivedForm',
             height: 0,
-            width: 0,
-            x: 65,
-            y: 57,
+            width: 104,
+            x: 84.5,
+            y: 74.1,
             isShown: true,
             type: 'text',
             color: rgb(0.345, 0.137, 0.655),
-            size: 7,
+            size: 9.1,
+            fontStyle: 'narrow-bold',
             content: '',
         };
 
@@ -163,13 +167,14 @@ export function Received({ addItem, state, disabled }: IAppProps) {
         const stamp: Item = {
             id,
             component: 'StampReceivedForm',
-            height: 110,
-            width: 170,
+            height: 143,
+            width: 221,
             x: 25,
             y: 25,
             isShown: true,
             type: 'image',
             content: received_stamp,
+            opacity: 0.8,
             subcomponents: [
                 trackingNo,
                 date,
