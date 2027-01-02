@@ -14,7 +14,7 @@ const released_stamp = { title: 'Released Stamp', src: released_stamp_img };
 const signatureAMS = { title: 'Alexander Luis M. Santos', src: signatureAMS_img };
 const signatureJEF = { title: 'Jacqueline E. Ferrer', src: signatureJEF_img };
 const signatureMLC = { title: 'Maricel L. Caballero', src: signatureMLC_img };
-const signatureSSG = { title: 'Silva Ganados', src: signatureSSG_img };
+const signatureSSG = { title: 'Silvia S. Ganados', src: signatureSSG_img };
 
 const initialMLC = { title: 'Maricel L. Caballero', src: initialMLC_img };
 const initialJEF = { title: 'Jacqueline E. Ferrer', src: initialJEF_img };
