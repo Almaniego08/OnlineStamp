@@ -7,7 +7,7 @@ export const addStamp = async (pdfFile: File | null, currentPage: number, rotati
     const pdfBytes = await pdfFile.arrayBuffer();
     const pdfDoc = await PDFDocument.load(pdfBytes);
     const pages = pdfDoc.getPages();
-    const narrowBoldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+    const narrowBoldFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const { items } = components;
 
     for (const item of items) {
@@ -84,6 +84,7 @@ const pageDraw = async (pdfDoc: any, item: any, page: any, pdfHeight: number, ro
                 width: finalWidth,
                 height: finalHeight,
                 rotate: degrees(rotation),
+                opacity: item.opacity ?? 1,
             });
         } catch (error) {
             console.error("Error embedding image:", error);
@@ -105,7 +106,7 @@ const pageDraw = async (pdfDoc: any, item: any, page: any, pdfHeight: number, ro
             y: pdfHeight - y,
             size: fittedFontSize,
             font: item.fontStyle === 'narrow-bold' ? narrowBoldFont : undefined,
-            characterSpacing: item.fontStyle === 'narrow-bold' ? -0.35 : 0,
+            characterSpacing: item.fontStyle === 'narrow-bold' ? -0.65 : 0,
             color: item.color || rgb(0, 0, 0),
             rotate: degrees(rotation),
         });
