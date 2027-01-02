@@ -6,6 +6,7 @@ import {
     initialMLC,
     signatureAMS,
     signatureJEF,
+    signatureSSG,
 } from "../data/images";
 
 const CONFIG: StampFormConfig = {
@@ -19,6 +20,7 @@ const CONFIG: StampFormConfig = {
     people: [
         { id: "alexander", label: "ALEXANDER LUIS M. SANTOS", fullName: "ALEXANDER LUIS M. SANTOS", data: signatureAMS },
         { id: "jacqueline", label: "JACQUELINE E. FERRER", fullName: "JACQUELINE E. FERRER", data: signatureJEF },
+        { id: "silvia", label: "SILVIA S. GANADOS", fullName: "SILVIA S. GANADOS", data: signatureSSG },
     ],
     defaultPersonId: "alexander",
     personLabel: "Receiver",
