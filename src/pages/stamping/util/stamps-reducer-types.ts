@@ -15,6 +15,7 @@ export interface Subcomponent {
     type?: string;
     size?: number;
     fontStyle?: 'narrow-bold';
+    opacity?: number;
     content: string | HTMLImageElement | { title: string; src: string | File };
 }
 
@@ -31,6 +32,7 @@ export interface Item {
     type?: string;
     size?: number;
     fontStyle?: 'narrow-bold';
+    opacity?: number;
     content: string | HTMLImageElement | { title: string; src: string | File };
     subcomponents?: Subcomponent[];
     page?: number; // 1-based page ng PDF kung saan nakalagay
