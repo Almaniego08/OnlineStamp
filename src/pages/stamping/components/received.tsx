@@ -174,6 +174,7 @@ export function Received({ addItem, state, disabled }: IAppProps) {
             isShown: true,
             type: 'image',
             content: received_stamp,
+            opacity: 0.8,
             subcomponents: [
                 trackingNo,
                 date,
