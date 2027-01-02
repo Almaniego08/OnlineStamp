@@ -155,6 +155,7 @@ export function Released({ addItem, state, disabled }: IAppProps) {
             isShown: true,
             type: 'image',
             content: released_stamp,
+            opacity: 0.8,
             subcomponents: [
                 trackingNo,
                 date,
